@@ -17,9 +17,7 @@ create_link() {
     fi
 }
 
-for i in hyprpaper.conf hyprlock.conf; do
-    create_link "$BASE_DIR/$HYPRLANDCONF/$i" "$CONF_PATH/hypr/$i"
-done
+create_link "$BASE_DIR/$HYPRLANDCONF/hyprpaper.conf" "$CONF_PATH/hypr/hyprpaper.conf"
 
 create_link "$BASE_DIR/$HYPRLANDCONF" "$CONF_PATH/hypr"
 
