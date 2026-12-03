@@ -20,6 +20,6 @@ hl.env("MPD_HOST", os.getenv("HOME") .. "/.config/mpd/socket")
 hl.env("PATH", os.getenv("PATH") .. ":" .. os.getenv("HOME") .. "/.local/bin")
 
 hl.env("AQ_DRM_DEVICES", "/dev/dri/card0:/dev/dri/card1")
-hl.env("AQ_NO_KMS_REQUIREMENT", "1")
+-- hl.env("AQ_NO_KMS_REQUIREMENT", "0")
 
-hl.env("MAIN_CONFIG_FOLDER", "~/settings")
+hl.env("MAIN_CONFIG_FOLDER", os.getenv("HOME") .. "/settings")

@@ -29,21 +29,8 @@ Row {
         }
         BaseText {
             id: nvidiaData
-            text: ""
+            text: SystemInfo.nvidiaText
             anchors.verticalCenter: parent.verticalCenter
-            Process {
-                id: nvidiaProcess
-                command: ["nvidia-smi","--query-gpu=temperature.gpu,utilization.gpu", "--format=csv,noheader,nounits"]
-                running: true
-                stdout: StdioCollector {
-                    onStreamFinished: {
-                        let data = this.text.trim();
-                        if (!data) {return;};
-                        data = data.split(", ");
-                        nvidiaData.text = data[0] + "°C " + data[1] + '%';
-                    }
-                }
-            }
         }
     }
     BaseText {
@@ -63,31 +50,8 @@ Row {
         }
         BaseText {
             id: amdData
-            text: ""
+            text: SystemInfo.amdText
             anchors.verticalCenter: parent.verticalCenter
-            Process {
-                id: amdProcess
-                command: ["cat", "/sys/class/hwmon/hwmon1/temp1_input"]
-                running: true
-                stdout: StdioCollector {
-                    onStreamFinished: {
-                        let data = this.text.trim();
-                        if (!data) {return;}
-                        data = data.split(", ");
-                        amdData.text = Math.round(parseInt(data[0]) / 1000) + "°C";
-                    }
-                }
-            }
-        }
-    }
-    Timer {
-        id: gpuTimer
-        running: true
-        interval: 1000
-        repeat: true
-        onTriggered: {
-            nvidiaProcess.running = true
-            amdProcess.running = true
         }
     }
 }

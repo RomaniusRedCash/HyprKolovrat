@@ -53,7 +53,10 @@ PopupWindow {
                 Layout.preferredWidth: 70
                 Layout.preferredHeight: 20
                 text: "Обновить";
-                onClicked: songProcess.running = true
+                onClicked: {
+                    Quickshell.execDetached(["sh", "-c", "mpc clear && mpc add /"])
+                    songProcess.running = true
+                }
             }
             TextField {
                 id: inputField

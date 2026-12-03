@@ -26,7 +26,7 @@ hl.gesture({
 
 hl.device({
     name = "gaomon-gaomon-tablet-pen",
-    output = "DP-2"
+    output = "DP-1"
 })
 hl.device({
     name        = "epic-mouse-v1",

@@ -1,6 +1,5 @@
 import Quickshell // for PanelWindow
 import QtQuick // for Text
-import Quickshell.Io // for Process
 import QtQuick.Layouts
 
 import "./modules"

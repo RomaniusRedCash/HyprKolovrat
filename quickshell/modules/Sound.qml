@@ -12,13 +12,11 @@ Row {
     anchors.verticalCenter: parent.verticalCenter
     BaseText {
         id: soundIcon
-        text: ""
-        // clip: true
+        text: SystemInfo.soundIcon
+        color: SystemInfo.soundIconColor
         height: sound.height
         font.pointSize: 18
-        // height: 18
         anchors.verticalCenter: parent.verticalCenter
-        // anchors.verticalCenterOffset: -0.8
         MouseArea {
             id: widgetMouseArea
             width: sound.width + soundIcon.width
@@ -51,44 +49,14 @@ Row {
     }
     BaseText {
         id: sound
+        text: SystemInfo.soundText
         anchors.verticalCenter: parent.verticalCenter
-        Process {
-            id: soundProcess
-            command: ["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"]
-            running: true
-            stdout: StdioCollector {
-                onStreamFinished: {
-                    let data = this.text.trim();
-                    if (!data) return;
-                    if (data.includes("[MUTED]")) {
-                        sound.text = "";
-                        soundIcon.text = ""
-                        return;
-                    }
-                    let volume = Math.round(parseFloat(data.split(":")[1]) * 100)
-                    sound.text = volume + '%'//.match(/Volume: \s*([0-9.]+)/)
-                    if (volume == 0) {
-                        soundIcon.text = ""
-                        soundIcon.color = Theme.textOff
-                    } else {
-                        soundIcon.text = ""
-                        soundIcon.color = Theme.text
-                    }
-                }
-            }
-        }
         Process {
             id: changeVolumeProcess
             command: []
             onExited: function(exitCode, exitStatus) {
-                soundProcess.running = true;
+                SystemInfo.updateSoundStatus()
             }
-        }
-        Timer {
-            interval: 2000
-            running: true
-            repeat: true
-            onTriggered: soundProcess.running = true
         }
     }
     VolumeSlider {

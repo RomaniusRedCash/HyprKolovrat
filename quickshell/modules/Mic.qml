@@ -11,10 +11,11 @@ Row {
     height: parent.height
     BaseText {
         id: micIcon
+        text: SystemInfo.micIcon
+        color: SystemInfo.micIconColor
         font.pointSize: 18
         height: parent.height
         anchors.verticalCenter: parent.verticalCenter
-        // anchors.verticalCenterOffset: -0.8
         MouseArea {
             width: mic.width + micIcon.width
             height: micIcon.height
@@ -46,40 +47,14 @@ Row {
     }
     BaseText {
         id: mic
+        text: SystemInfo.micText
         height: parent.height
-        Process {
-            id: micProcess
-            command: ["wpctl", "get-volume", "@DEFAULT_AUDIO_SOURCE@"]
-            running: true
-            stdout: StdioCollector {
-                onStreamFinished: {
-                    let data = this.text.trim();
-                    if (!data) return;
-                    if (data.includes("[MUTED]")) {
-                        mic.text = "";
-                        micIcon.text = ""
-                        micIcon.color = Theme.textOff
-                        return;
-                    }
-                    let volume = Math.round(parseFloat(data.split(":")[1]) * 100)
-                    mic.text = volume + '%'//.match(/Volume: \s*([0-9.]+)/)
-                    micIcon.text = ""
-                    micIcon.color = Theme.text
-                }
-            }
-        }
         Process {
             id: changeMicVolumeProcess
             command: []
             onExited: function(exitCode, exitStatus) {
-                micProcess.running = true;
+                SystemInfo.updateMicStatus()
             }
-        }
-        Timer {
-            interval: 2000
-            running: true
-            repeat: true
-            onTriggered: micProcess.running = true
         }
     }
     VolumeSlider{

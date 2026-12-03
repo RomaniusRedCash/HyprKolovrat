@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
-import Quickshell
 import Quickshell.Services.SystemTray
 
 RowLayout {
@@ -15,10 +13,7 @@ RowLayout {
             id: trayItem
             Layout.preferredWidth: trayIcon.width
             Layout.preferredHeight: trayIcon.height
-            // height: trayIcon.height
             color: "transparent"
-            // color: "#ffffff"
-            // anchors.verticalCenter: parent.verticalCenter
             Image {
                 id: trayIcon
                 anchors.centerIn: parent
